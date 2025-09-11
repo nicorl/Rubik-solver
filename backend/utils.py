@@ -28,11 +28,11 @@ def convertir_a_formato_kociemba(estado):
     # W -> U (Up), Y -> R (Right), R -> F (Front), O -> D (Down), B -> L (Left), G -> B (Back)
     mapeo_colores = {
         'W': 'U',
-        'Y': 'R',
-        'R': 'F',
-        'O': 'D',
-        'B': 'L',
-        'G': 'B'
+        'Y': 'D',
+        'R': 'R',
+        'O': 'L',
+        'B': 'B',
+        'G': 'F'
     }
     
     nuevo_estado = ''

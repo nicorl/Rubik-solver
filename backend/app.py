@@ -9,7 +9,7 @@ from fastapi.responses import HTMLResponse, RedirectResponse
 app = FastAPI()
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=["https://tu-frontend-en-render.onrender.com"],
     allow_methods=["*"],
     allow_headers=["*"]
 )
