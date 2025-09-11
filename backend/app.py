@@ -1,6 +1,6 @@
 from fastapi import FastAPI, UploadFile, File
 from fastapi.middleware.cors import CORSMiddleware
-from utils import procesar_imagen
+from utils import procesar_imagen, convertir_a_formato_kociemba
 from kociemba import solve
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import HTMLResponse, RedirectResponse
@@ -13,7 +13,7 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"]
 )
-app.mount("/", StaticFiles(directory="../frontend", html=True), name="frontend")
+app.mount("/frontend", StaticFiles(directory="../frontend", html=True), name="frontend")
 
 @app.get("/", response_class=RedirectResponse, include_in_schema=False)
 async def home():
@@ -38,7 +38,9 @@ async def resolver_rubik(
         B = procesar_imagen(await back.read())
         
         estado = U + R + F + D + L + B  # kociemba espera este orden
-        solucion = solve(estado)
+        estado_final = convertir_a_formato_kociemba(estado)
+        print(estado_final)
+        solucion = solve(estado_final)
         return {"solucion": solucion}
     except Exception as e:
         return {"error": str(e)}
