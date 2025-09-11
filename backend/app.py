@@ -3,7 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from utils import procesar_imagen
 from kociemba import solve
 from fastapi.staticfiles import StaticFiles
-
+from fastapi.responses import HTMLResponse, RedirectResponse
 
 
 app = FastAPI()
@@ -14,6 +14,10 @@ app.add_middleware(
     allow_headers=["*"]
 )
 app.mount("/", StaticFiles(directory="../frontend", html=True), name="frontend")
+
+@app.get("/", response_class=RedirectResponse, include_in_schema=False)
+async def home():
+    return "/frontend/index.html"
 
 @app.post("/resolver/")
 async def resolver_rubik(

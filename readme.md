@@ -36,5 +36,5 @@ Este proyecto lo he desarrollado únicamente para hacer algunas pruebas con Fast
 Para arrancar la aplicación en modo de desarrollo, usa el siguiente comando:
 
 ```bash
-uvicorn main:app --reload
+uvicorn app:app --reload
 ```
